@@ -1,0 +1,15 @@
+{
+  "title": "Simulateur de prêt immobilier",
+  "locale": "fr",
+  "outputs": [
+    "mensualite_totale",
+    "mensualite_hors_assurance",
+    "assurance_mensuelle",
+    "cout_des_interets",
+    "cout_total_du_credit",
+    "taeg",
+    "date_de_derniere_echeance",
+    "revenu_minimum_35",
+    { "cell": "Echeancier!A1:F361", "id": "echeancier", "label": "Échéancier" }
+  ]
+}

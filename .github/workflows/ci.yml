@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint:docs
+      - run: npm test
+      - run: npm run build
+      # Smoke test of the CLI on the examples.
+      - run: node dist/cli.js scan examples/pret-immobilier.xlsx
+      - run: node dist/cli.js calc examples/devis.xlsx reference=BAT-5 quantite=3
+      - run: node dist/cli.js build examples/pret-immobilier.xlsx -o /tmp/pret.html
+      - run: npm run build:web
+
+  fixtures:
+    # Regenerates the reference workbooks with LibreOffice and checks xlserve still agrees.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-calc
+      - run: pip install openpyxl
+      - run: npm ci
+      - run: npm run fixtures
+      - run: npm test

@@ -1,0 +1,61 @@
+{
+  "name": "xlserve",
+  "version": "0.1.0",
+  "description": "Turn an Excel model into a web calculator and a JSON API that compute exactly like the spreadsheet. Formula engine in TypeScript, zero runtime dependencies besides an unzip library.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Aina Finaritra Rakotonindrainy <aina.finaritra.rak@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/finaritrak/xlserve.git"
+  },
+  "homepage": "https://finaritrak.github.io/xlserve/",
+  "keywords": [
+    "excel",
+    "xlsx",
+    "formula",
+    "formula-engine",
+    "spreadsheet",
+    "calculator",
+    "api",
+    "low-code"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "xlserve": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/bundle-runtime.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint:docs": "node scripts/check-docs.mjs src && node scripts/check-docs.mjs web/src",
+    "samples": "node scripts/make-samples.mjs",
+    "dev": "npm run build && npm run samples && vite web",
+    "build:web": "npm run build && npm run samples && vite build web",
+    "fixtures": "python3 scripts/make_fixtures.py",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "fflate": "0.8.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
+  }
+}

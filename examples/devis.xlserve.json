@@ -1,0 +1,11 @@
+{
+  "title": "Devis matériel solaire",
+  "locale": "fr",
+  "inputs": [
+    "reference",
+    { "cell": "B4", "label": "Quantité", "min": 1, "max": 500 },
+    "type_de_client",
+    "livraison_express",
+    "code_postal"
+  ]
+}
